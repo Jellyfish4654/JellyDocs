@@ -19,7 +19,7 @@ const config: DocsThemeConfig = {
     const { asPath, defaultLocale, locale } = useRouter()
     const { frontMatter } = useConfig()
     const url =
-      'https://jellyfishbbhs.com/JellyDocs' +
+      'https://docs.jellyfishbbhs.com/' +
       (defaultLocale === locale ? asPath : `/${locale}${asPath}`)
  
     return (
