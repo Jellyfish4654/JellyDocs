@@ -13,5 +13,18 @@ module.exports = withNextra({
   images: {
     unoptimized: true
   },
-  basePath: ''
+  basePath: '',
+  async headers() {
+    return [
+      {
+        source: '/:path*.java',
+        headers: [
+          {
+            key: 'Content-Disposition',
+            value: 'attachment',
+          },
+        ],
+      },
+    ]
+  },
 });

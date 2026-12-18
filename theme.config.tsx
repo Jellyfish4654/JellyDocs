@@ -24,6 +24,7 @@ const config: DocsThemeConfig = {
  
     return (
       <>
+        <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
         <meta property="og:url" content={url} />
         <meta property="og:title" content={frontMatter.title || 'JellyDocs'} />
         <meta
