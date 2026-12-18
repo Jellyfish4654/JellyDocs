@@ -28,7 +28,7 @@ const config: DocsThemeConfig = {
         <meta property="og:title" content={frontMatter.title || 'JellyDocs'} />
         <meta
           property="og:description"
-          content={frontMatter.description || 'JellyDocs: The Ultimate Guide to Navigating the Sea of Knowledge'}
+          content={frontMatter.description || 'JellyDocs: A guide to FTC by Team 4654 Jellyfish'}
         />
       </>
     )

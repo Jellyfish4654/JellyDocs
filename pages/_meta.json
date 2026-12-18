@@ -1,7 +1,6 @@
 {
-  "index": "JellyDocs",
-  "api-reference": "API Reference",
-  "user-guides" : "User Guides",
-  "programming": "Programming",
-  "resources": "Resources"
+  "index": "Welcome",
+  "java": "Java Programming",
+  "cad": "Fusion360 CAD",
+  "resources": "Extra Resources"
 }
