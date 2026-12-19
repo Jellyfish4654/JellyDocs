@@ -1,0 +1,65 @@
+# Make Your First Test
+
+Tests are just regular classes that can be anywhere in TeamCode. I like to make a subfolder dedicated to them.
+
+Each integration test you write is styled like a mini-OpMode. In this `OnBotTest`, we are testing a servo that's wrapped in a custom `ServoArm` class by moving it up and down. When the user manually passes the test, it will end.
+
+```java
+@OnBotTestInfo()
+public class BlockerTest extends OnBotTest {
+    @Override
+    public void run() {
+        ServoArm arm = new ServoArm(hardwareMap.get(Servo.class,"pollen_blocker"));
+        acceptManualApproval();
+        while(testIsRunning()){
+            arm.toggle();
+            telemetry.addData("Arm Status: ",arm.isDown() ? "Down" : "Up");;
+            telemetry.update();
+            sleep(500);
+        }
+    }
+}
+```
+
+There's a lot to unpack here, so let's break it down.
+
+```java
+@OnBotTestInfo()
+public class BlockerTest extends OnBotTest {
+```
+
+In these lines, we **annotate** our test with the `@OnBotTestInfo()` annotation. JellyTest uses [Sloth](https://github.com/Dairy-Foundation/Sloth) to find all of your tests, and they need to have this annotation to be found. Additionally, you can provide other information about a test, like its TestSet or an alternative name&mdash;more on that later.
+
+We also create our actual testing class, which also must extend `OnBotTest`. This ensures it has all the methods it needs to run.
+
+```java
+@Override
+public void run() {
+```
+At its core, every `OnBotTest` extends a `Runnable`, which means that the only method you *need* to override is `run()`. This is where the main body of your test will be.
+
+```java
+ServoArm arm = new ServoArm(hardwareMap.get(Servo.class,"pollen_blocker"));
+acceptManualApproval();
+```
+
+Just like a regular OpMode, your custom classes can be used. Here, we used a class called `ServoArm`, which moves a servo to a preset up and down position. Just like normal, we have to get it from our `hardwareMap`. The second line is very important; `acceptManualApproval()` tells the program that the user can manually pass or fail the test, so it can display options for the user to do so.
+
+```java
+while(testIsRunning()){
+    arm.toggle();
+    telemetry.addData("Arm Status: ",arm.isDown() ? "Down" : "Up");;
+    telemetry.update();
+    sleep(500);
+}
+```
+
+In our main loop (not all tests have to have main loops, but this one does), we are going to run until the `Thread` is interrupted or it is done (e.g. when the user clicks "pass").
+
+The body itself is pretty simple:
+1. The `ServoArm` is toggled (so if it's up, it goes down, and vice versa)
+2. We print to telemetry the status of the arm (Telemetry looks a bit different, but works very similarly in JellyTest to a regular OpMode)
+3. We update the telemetry (just like normal)
+4. We sleep for a half second so our servo doesn't spike in voltage.
+
+This is what a simple test looks like! See [the API reference](/jellytest/api/OnBotTest) for more details.

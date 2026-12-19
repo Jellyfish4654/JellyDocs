@@ -1,0 +1,56 @@
+import { Steps } from 'nextra/components'
+import { Image } from 'next/image'
+
+# Running a Test
+
+All tests are ran through `RunTests`, that OpMode that you imported earlier.
+Additionally, you can optionally use Panels to monitor these tests more easily.
+
+Here's how to run a test:
+
+{/*
+TODO: ADD IMAGES
+*/}
+
+<Steps>
+### Run the OpMode
+
+By default, the RunTests OpMode is a Utility OpMode, meaning you can find it in the driver station by clicking the three dots, then Utility OpModes, then RunTests. After that, you can Init and Start as usual.
+
+### Navigating the Menu
+
+Gamepad1 is used to navigate the menu. There are controller hints at the bottom of telemtry, but this is what they are, for the most part:
+
+<img src="/assets/jellytestMenuController.png" width={1920} height={1080}></img>
+
+You can either run all test/TestSets, or a single test/TestSet. Once you select an option, the tests will start running.
+
+### Viewing a Tests' Progress
+|Telemetry|Panels
+|-|-|
+|<img src="/assets/jellyTestTelemetry.png"/>|<img src="/assets/jellyTestPanels.png"/>|
+
+We tried our best to make an intuitive visual interface that allows for monitoring each test. There are several parts to it:
+
+1. TestSet overview&mdash;name of the test set, how many tests in that set are finished, and the numbers of passes and fails
+2. Individual Test
+    - In Telemetry, `[[ ]]` indicates that this test is selected, meaning (if it accepts it), you can manually pass or fail it
+3. Test Results (thus far)&mdash;if a test repeats multiple times, there will be multiple circles/PASS-FAILs
+4. Individual test progress&mdash;you can manually set this progress bar in your test, for more verbose telemetry
+5. Individual test telemetry
+6. Controls for manually passing or failing a test
+    - This option will only appear/work when a test is accepting manual approval
+    - In Telemetry, you use the gamepad buttons X/A to pass the test and Triangle/Y to fail the test, when it is selected
+
+### Viewing the results
+{/*TODO: Image here*/}
+
+After all the tests/TestSets are done running, the results of each test will display as a bulleted list on **only** the telemetry.
+
+e.g.
+```md
+- TestSet ServoTests
+    - BlockerTest: PASS-PASS
+    - ShooterHoodTest: FAIL
+```
+</Steps>

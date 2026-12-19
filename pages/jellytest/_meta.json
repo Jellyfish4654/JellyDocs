@@ -1,4 +1,5 @@
 {
-  "intro": "Intro",
-  "installation": "Installation"
+  "intro": "Introduction",
+  "tutorial": "Tutorial",
+  "api":"API Reference"
 }

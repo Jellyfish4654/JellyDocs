@@ -1,0 +1,39 @@
+# OnBotTest
+
+The OnBotTest is the main class that all tests extend. **This documentation only contains user-facing methods (methods you will need to/want to use) , not ALL of its methods and fields**
+
+```java
+public abstract class OnBotTest implements Runnable
+```
+
+### Final Methods
+
+|Method|Description|
+|-|-|
+|`public final void passTest()`|Passes the test (Can be called within the test to end it automatically)|
+|`public final void failTest()`|Fails the test (Can be called within the test to end it automatically)|
+|`protected final void acceptManualApproval()`|Called within the test to accept manual approval from the user|
+|`protected final void waitForManualApproval()`|Called within the test; enters a loop until the test is passed or failed by the user|
+|`protected final boolean testIsRunning()`|Returns true if the test is currently running and has not been passed/failed; useful for while loops|
+|`protected final void sleep(long millis)`|Shorthand for `Thread.sleep()`|
+
+### Overridable Methods
+
+|Method|Description|
+|-|-|
+|`void run()`|Main body of the test; must be overriden|
+|`public void preRun(int runIndex)`|Runs before each repetition of the test&mdash;runIndex is the index of runs (e.g. if this is the first time the test is running, it is 0)|
+|`public void postRun(int runIndex)`|Runs after each repetition of the test&mdash;runIndex is the index of runs (e.g. if this is the first time the test is running, it is 0)|
+
+`preRun` and `postRun` methods are useful in two key scenarios (though could be used in others)
+- Restoring actuators to a default position before/after a test.
+- When a test has multiple repetitions, say, for a servo testing multiple angles, you can use these methods to change the target angle depending on which run it is.
+
+### Fields
+
+|Field|Description|
+|-|-|
+|`public TestTelemetry telemetry`|Akin to FTC's native Telemetry; used to print to telemetry (see [TestTelemetry](/jellytest/api/TestTelemetry))|
+|`public HardwareMap hardwareMap;`|FTC's native hardwareMap for getting hardware; use as regular|
+|`public Gamepad gamepad;`|A reference to gamepad1|
+ 

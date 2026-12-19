@@ -1,0 +1,17 @@
+# TestTelemetry
+
+TestTelemetry is the telemetry that each test has individually, like the native FTC Telemetry. It is provided for use in each subclass of `OnBotTest` as `telemetry`. **This documentation only contains user-facing methods (methods you will need to/want to use) , not ALL of its methods and fields**
+
+```java
+public class TestTelemetry
+```
+
+### Final Methods
+
+|Method|Description|
+|-|-|
+|`public void addLine()`|Adds a line|
+|`public void addLine(String lineCaption)`|Adds a line with a caption|
+|`public void addData(String lineCaption, Object data)`|Adds data with a caption \*not compatible with graphs, yet|
+|`public void update()`|Updates telemetry|
+|`public void setProgress(int progress)`|Sets the progressbar to an int where 0 \<= progress \<= 100|

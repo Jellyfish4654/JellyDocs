@@ -1,7 +1,19 @@
 {
   "index": "Welcome",
-  "java": "Java Programming",
-  "cad": "Fusion360 CAD",
-  "jellytest": "JellyTest",
-  "resources": "Extra Resources"
+  "java": {
+    "title":"Java Programming",
+    "type": "page"
+  },
+  "cad": {
+    "title":"Fusion360 CAD",
+    "type": "page"
+  },
+  "jellytest": {
+    "title":"JellyTest",
+    "type": "page"
+  },
+  "resources": {
+    "title":"Extra Resources",
+    "type": "page"
+  }
 }

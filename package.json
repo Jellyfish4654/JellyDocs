@@ -25,5 +25,8 @@
     "@types/node": "18.11.10",
     "rimraf": "^5.0.5",
     "typescript": "^4.9.3"
+  },
+  "allowScripts": {
+    "sharp@0.32.6": true
   }
 }

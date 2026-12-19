@@ -1,0 +1,21 @@
+# @OnBotTestInfo
+
+@OnBotTestInfo is the annotation which all tests must be annotated with.
+
+```java
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.TYPE)
+public @interface OnBotTestInfo
+```
+
+### Elements
+All of these elements are optional
+
+|Field|Description|
+|-|-|
+|`String testName() default ""`|An alternative name for this test; if not given, the class name will be used|
+|`String testSetName() default ""`|The name of the `TestSet` this test belongs to; see [TestSets](/jellytest/tutorial/testsets)|
+|`int repeats() default 1`|The amount of times the test should repeat|
+
+
+ 

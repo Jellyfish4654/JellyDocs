@@ -1,14 +1,32 @@
 import React from 'react'
 import { useRouter } from 'next/router'
-import type { DocsThemeConfig } from 'nextra-theme-docs'
-import { useConfig } from 'nextra-theme-docs'
+import type { DocsThemeConfig} from 'nextra-theme-docs'
+import { Navbar, useConfig } from 'nextra-theme-docs'
+import { useFSRoute } from "nextra/hooks";
+import { Item, MenuItem, PageItem } from 'nextra/normalize-pages'
+
+type NavBarProps = {
+    flatDirectories: Item[];
+    items: (PageItem | MenuItem)[];
+};
+const myNavbar : React.FC<NavBarProps> = ({ flatDirectories, items }: NavBarProps) => {
+  const routesToBlockOthers : String[] = ["/jellytest","/cad","/java"];
+  const activeRoute = useFSRoute();
+  if(routesToBlockOthers.map((value)=>activeRoute.startsWith(value.toString())).includes(true)){
+    items = items.filter((value: PageItem | MenuItem)=>activeRoute.startsWith(value.route));
+  }
+  
+  return Navbar({flatDirectories, items});
+}
 
 const config: DocsThemeConfig = {
   logo: <span>JellyDocs</span>,
   docsRepositoryBase: 'https://github.com/Jellyfish4654/JellyDocs/tree/main/JellyDocs',
-  
+  navbar:{
+    component: myNavbar
+  },
   footer: {
-    text: ' ',
+    component: (<></>)
   },
   useNextSeoProps() {
     return {
@@ -21,7 +39,8 @@ const config: DocsThemeConfig = {
     const url =
       'https://docs.jellyfishbbhs.com/' +
       (defaultLocale === locale ? asPath : `/${locale}${asPath}`)
- 
+
+    
     return (
       <>
         <link rel="icon" type="image/x-icon" href="/favicon.ico"/>
