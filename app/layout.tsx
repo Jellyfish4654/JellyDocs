@@ -31,7 +31,7 @@ export default async function RootLayout({ children }) {
       <Layout
           navbar={navbar}
           pageMap={await getPageMap()}
-          docsRepositoryBase="https://github.com/Jellyfish4654/JellyDocs/tree/main/JellyDocs"
+          docsRepositoryBase="https://github.com/Jellyfish4654/JellyDocs/tree/main"
           sidebar={{
             defaultMenuCollapseLevel: 2,
             toggleButton: true,
