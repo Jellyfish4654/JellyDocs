@@ -9,6 +9,7 @@ const withNextra = nextra({
 })
 
 export default withNextra({
+  output: 'export',
   agentRules: false,
   experimental: {
     agentUpgrade: false,

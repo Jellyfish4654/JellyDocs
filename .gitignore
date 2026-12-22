@@ -2,3 +2,5 @@
 node_modules/
 .idea/
 _pagefind/
+out/
+next-env.d.ts
