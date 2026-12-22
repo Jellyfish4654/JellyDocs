@@ -1,8 +1,0 @@
-{
-  "reading-hardware": "Reading Hardware",
-  "linearopmode": "OpMode",
-  "mecanum-teleop": "Mecanum TeleOp",
-  "readingimu": "Reading IMU",
-  "gamepad": "Gamepad",
-  "pid" : "PID Controller"
-}

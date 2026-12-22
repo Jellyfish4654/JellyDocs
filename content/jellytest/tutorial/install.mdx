@@ -1,0 +1,87 @@
+import { Steps, Tabs } from 'nextra/components'
+import Image from 'next/image'
+
+# Installation
+
+JellyTest takes 2 quick and easy steps to install.
+<Steps>
+### Step 1: Add dependencies
+
+In Android Studio, open `build.dependencies.gradle` and in the `repositories` block, add
+
+```groovy
+maven {url 'https://repo.jellyfishbbhs.com/releases/'}
+```
+
+Then, go to the `dependencies` block, and add
+
+```groovy
+implementation 'com.jellyfishbbhs:jellytest:0.0.1'
+```
+
+Optionally, if you want to use the Panels plugin, add
+
+```groovy
+implementation 'com.jellyfishbbhs:jellytestplugin:0.0.1'
+```
+in the same spot.
+
+### Step 2: Install the main OpMode
+
+In TeamCode, create a class called `RunTests`.
+Then, choose which OpMode to copy depending on whether you use Panels or not. 
+
+<Tabs items={['With Panels', 'Without Panels']}>
+  <Tabs.Tab>
+  ```java
+  import com.bylazar.telemetry.JoinedTelemetry;
+  import com.bylazar.telemetry.PanelsTelemetry;
+  import com.jellyfishbbhs.jellytest.RunJellyTest;
+  import com.jellyfishbbhs.jellytest.TestSet;
+  import com.jellyfishbbhs.jellytestplugin.PanelsJellyTest;
+  import com.qualcomm.robotcore.eventloop.opmode.Utility;
+
+  //Registers JellyTest as a utility OpMode -- you can call it whatever you'd like, however.
+  @Utility(name = "JellyTest", description = "Run the JellyTest OnBot test suite")
+  public class RunTests extends RunJellyTest {
+      @Override
+      public void init() {
+          telemetry = new JoinedTelemetry(telemetry, PanelsTelemetry.INSTANCE.getFtcTelemetry()); //merge Panels and FTC telemetries, so messages come through on both.
+          testPluginManager = PanelsJellyTest.INSTANCE.getJellyTestPlugin(); //connect to the Panels plugin
+          
+          //this is where you can organize your tests
+          testSets = new TestSet[]{ 
+          
+          }; 
+
+          super.init(); //IMPORTANT: finishes initialization
+      }
+}
+  ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+  ```java
+  import com.jellyfishbbhs.jellytest.RunJellyTest;
+  import com.jellyfishbbhs.jellytest.TestSet;
+  import com.jellyfishbbhs.jellytestplugin.PanelsJellyTest;
+  import com.qualcomm.robotcore.eventloop.opmode.Utility;
+
+  //Registers JellyTest as a utility OpMode -- you can call it whatever you'd like, however.
+  @Utility(name = "JellyTest", description = "Run the JellyTest OnBot test suite")
+  public class RunTests extends RunJellyTest {
+      @Override
+      public void init() {
+          //this is where you can organize your tests
+          testSets = new TestSet[]{ 
+          
+          }; 
+
+          super.init(); //IMPORTANT: finishes initialization
+      }
+}
+  ```
+  </Tabs.Tab>
+</Tabs>
+Great! Now you're all installed and ready to begin making tests!
+
+</Steps>

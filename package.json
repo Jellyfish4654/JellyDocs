@@ -1,10 +1,11 @@
 {
   "name": "JellyDocs",
-  "version": "0.0.1",
-  "description": "The JellyDocs",
+  "version": "2.0.0",
+  "description": "A guide to FTC by Team 4654 Jellyfish",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
     "start": "next start",
     "lint": "next lint"
   },
@@ -13,14 +14,21 @@
     "url": "git+https://github.com/Jellyfish4654/JellyDocs"
   },
   "dependencies": {
-    "next": "^13.4.19",
-    "nextra": "^2.12.3",
-    "nextra-theme-docs": "^2.12.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "next": "^16.5.3",
+    "nextra": "^4.6.1",
+    "nextra-theme-docs": "^4.6.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@types/node": "18.11.10",
-    "typescript": "^4.9.3"
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.4",
+    "pagefind": "^1.6.0",
+    "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "katex": "^0.18.2",
+    "minimatch": "^11.0.8",
+    "zod": "4.3.6"
   }
 }
