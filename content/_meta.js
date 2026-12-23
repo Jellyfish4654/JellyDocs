@@ -9,7 +9,7 @@ export default {
     type: "page"
   },
   fusion: {
-    title: "Fusion360",
+    title: "Fusion",
     type: "page"
   },
   jellytest: {
