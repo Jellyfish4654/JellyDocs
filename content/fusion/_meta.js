@@ -1,7 +1,13 @@
 export default {
-  "intro": "Intro",
-  "module0": "Module 0",
-  "module1": "Module 1",
-  "module2": "Module 2",
-  "module3": "Module 3"
+  "intro": "Guide: Fusion for FTC",
+  "module0": "0 - Basics",
+  "module1": "1 - Sketches",
+  "module2": {
+    title: "2 - ",
+    display: "hidden"
+  },
+  "module3": {
+    title: "3 - ",
+    display: "hidden"
+  },
 }

@@ -3,6 +3,7 @@ import { Head } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
 import type { Metadata } from 'next'
 import 'nextra-theme-docs/style.css'
+import './globals.css'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://docs.jellyfishbbhs.com'),

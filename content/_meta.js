@@ -4,16 +4,16 @@ export default {
     type: "page",
     display: "hidden"
   },
-  java: {
-    title: "Java",
+  jellytest: {
+    title: "JellyTest",
     type: "page"
   },
   fusion: {
     title: "Fusion",
     type: "page"
   },
-  jellytest: {
-    title: "JellyTest",
+  java: {
+    title: "Java",
     type: "page"
   },
   resources: {
