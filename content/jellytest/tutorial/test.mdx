@@ -7,15 +7,22 @@ Each integration test you write is styled like a mini-OpMode. In this `OnBotTest
 ```java
 @OnBotTestInfo()
 public class BlockerTest extends OnBotTest {
+    ServoArm arm;
+    long sleepTime = 0;
+
     @Override
-    public void run() {
-        ServoArm arm = new ServoArm(hardwareMap.get(Servo.class,"pollen_blocker"));
+    public void preRun(){
+        arm = new ServoArm(hardwareMap.get(Servo.class,"pollen_blocker"));
         acceptManualApproval();
-        while(testIsRunning()){
+    }
+
+    @Override
+    public void loop() {
+        if(System.currentTimeMillis()-sleepTime > 500){
             arm.toggle();
             telemetry.addData("Arm Status: ",arm.isDown() ? "Down" : "Up");;
             telemetry.update();
-            sleep(500);
+            sleepTime = System.currentTimeMillis();
         }
     }
 }
@@ -33,33 +40,43 @@ In these lines, we **annotate** our test with the `@OnBotTestInfo()` annotation.
 We also create our actual testing class, which also must extend `OnBotTest`. This ensures it has all the methods it needs to run.
 
 ```java
+ServoArm arm;
+long sleepTime = 0;
+
 @Override
-public void run() {
-```
-At its core, every `OnBotTest` extends a `Runnable`, which means that the only method you *need* to override is `run()`. This is where the main body of your test will be.
-
-```java
-ServoArm arm = new ServoArm(hardwareMap.get(Servo.class,"pollen_blocker"));
-acceptManualApproval();
-```
-
-Just like a regular OpMode, your custom classes can be used. Here, we used a class called `ServoArm`, which moves a servo to a preset up and down position. Just like normal, we have to get it from our `hardwareMap`. The second line is very important; `acceptManualApproval()` tells the program that the user can manually pass or fail the test, so it can display options for the user to do so.
-
-```java
-while(testIsRunning()){
-    arm.toggle();
-    telemetry.addData("Arm Status: ",arm.isDown() ? "Down" : "Up");;
-    telemetry.update();
-    sleep(500);
+public void preRun(){
+    arm = new ServoArm(hardwareMap.get(Servo.class,"pollen_blocker"));
+    acceptManualApproval();
 }
 ```
+`preRun` acts as a sort of `init` method, where it runs once before the test. Just like a regular OpMode, your custom classes can be used. Here, we used a class called `ServoArm`, which moves a servo to a preset up and down position. Just like normal, we have to get it from our `hardwareMap`. The second line is very important; `acceptManualApproval()` tells the program that the user can manually pass or fail the test, so it can display options for the user to do so.
 
-In our main loop (not all tests have to have main loops, but this one does), we are going to run until the `Thread` is interrupted or it is done (e.g. when the user clicks "pass").
+We also set up a timer to sleep between runs of the loop&mdash;more on that later.
+```java
+@Override
+public void loop() {
+    if(System.currentTimeMillis()-sleepTime > 500){
+        arm.toggle();
+        telemetry.addData("Arm Status: ",arm.isDown() ? "Down" : "Up");;
+        telemetry.update();
+        sleepTime = System.currentTimeMillis();
+    }
+}
+```
+The only method you *need* to override in every `OnBotTest` is `loop()`. This is where the main body of your test will be. However, if you have a one-time action that will just run in `preRun()`, feel free to just override `loop()` as:
+
+```java
+@Override
+public void loop(){}
+```
+
+Our main loop is going to run until the user marks it done (e.g. by clicking "pass"), or when the test runs `passTest()` or `failTest()`.
+In this case, we wanted to toggle the arm every half second, so we did a non-blocking sleep. Every loop, we check if 500 ms have passed since the last loop, run the loop if it has, and update the last loop time accordingly.
 
 The body itself is pretty simple:
 1. The `ServoArm` is toggled (so if it's up, it goes down, and vice versa)
 2. We print to telemetry the status of the arm (Telemetry looks a bit different, but works very similarly in JellyTest to a regular OpMode)
 3. We update the telemetry (just like normal)
-4. We sleep for a half second so our servo doesn't spike in voltage.
+
 
 This is what a simple test looks like! See [the API reference](/jellytest/api/OnBotTest) for more details.

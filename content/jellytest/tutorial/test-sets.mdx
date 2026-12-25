@@ -2,7 +2,7 @@
 
 Sometimes, you may want to organize your tests into TestSets. This has two benefits:
 1. Organization
-2. **Asynchronous Testing**&mdash; say you have two tests that run different servos; you can have them run at the same time to save time!
+2. **Parallel Testing**&mdash; say you have two tests that run different servos; you can have them run at the same time to save time!
 
 It's quite simple making a testset. Simply go into the `RunTests` OpMode, and add a new line to the `testSets` array, like so:
 
@@ -14,9 +14,9 @@ testSets = new TestSet[]{
 
 TestSets are created with two parameters:
 ```java
-TestSet(String name, boolean isAsync)
+TestSet(String name, boolean isParallel)
 ```
-The name is the name of the TestSet, and isAsync is a boolean that indicates whether **all** tests in that TestSet should be run at the same time, or if they should be run sequentially.
+The name is the name of the `TestSet`, and `isParallel` is a boolean that indicates whether **all** tests in that TestSet should be run at the same time, or if they should be run sequentially.
 
 Once you have a TestSet, you can add a Test to it by simply editing the `@OnBotTestInfo` annotation:
 
