@@ -1,5 +1,5 @@
 export default {
-    "setting-up-fusion": "Setting up Fusion",
+    "setup": "Setup",
     "creating-workstation": "Creating your Workstation",
     "navigating-file": "Navigating A File"
 }

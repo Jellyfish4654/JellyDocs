@@ -33,19 +33,13 @@ export default async function RootLayout({ children }) {
           navbar={navbar}
           pageMap={await getPageMap()}
           docsRepositoryBase="https://github.com/Jellyfish4654/JellyDocs/tree/main"
-          sidebar={{
-            defaultMenuCollapseLevel: 2,
-            toggleButton: true,
-          }}
-          toc={{
-            float: true,
-            backToTop: true,
-          }}
           feedback={{
-              link: "mailto:bbhsrobotics4654@gmail.com"
+              link: "mailto:bbhsrobotics4654@gmail.com",
+              content: "Feedback? Email us!",
           }}
           copyPageButton={false}
           footer={null}
+          editLink={"Contribute to this page"}
       >
         {children}
       </Layout>
