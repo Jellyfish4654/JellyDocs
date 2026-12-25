@@ -11,10 +11,10 @@ export const metadata: Metadata = {
     default: 'JellyDocs',
     template: '%s – JellyDocs',
   },
-  description: 'A guide to FTC by Team 4654 Jellyfish',
+  description: 'A guide to FTC and our frameworks, by team 4654 Jellyfish.',
   openGraph: {
     title: 'JellyDocs',
-    description: 'A guide to FTC by Team 4654 Jellyfish',
+    description: 'A guide to FTC and our frameworks, by team 4654 Jellyfish.',
     url: 'https://docs.jellyfishbbhs.com',
   },
   icons: {
