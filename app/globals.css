@@ -5,3 +5,17 @@ header nav {
 header nav .nextra-scrollbar {
     gap: 1.5rem;
 }
+
+h3.hook {
+    font-weight: bold;
+    font-size: 1.75rem;
+    margin-top: 1.5rem;
+    color: white;
+}
+h3.hook .blue {
+    color: #118bf3;
+}
+h3.hook .blue .ti-cursor {
+    color: #dadada;
+    font-weight: normal;
+}

@@ -18,7 +18,8 @@
     "nextra": "^4.6.1",
     "nextra-theme-docs": "^4.6.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "typeit-react": "^2.7.8"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
